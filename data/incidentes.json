@@ -1,0 +1,60 @@
+{
+  "actualizado": "2026-12-17",
+  "clases": {
+    "confirmado": "Confirmado por la entidad afectada",
+    "alegado": "Alegado o sin confirmar por la entidad",
+    "vulnerabilidad": "Vulnerabilidad explotada o publicada",
+    "campana": "Campaña contra varios objetivos"
+  },
+  "nota": "Incidentes divulgados públicamente. No forman parte de la estadística oficial de hechos conocidos y no se suman a ella: un incidente puede no generar denuncia y una denuncia puede no corresponder a ningún incidente divulgado.",
+  "items": [
+    {
+      "clase": "confirmado",
+      "entidad": "Aena",
+      "fechas": "Detectado 14/12/2026 · confirmado 16/12/2026",
+      "texto": "Acceso no autorizado de un agente externo y filtración de información de varios repositorios documentales, con datos de clientes de Aena Parking. La compañía lo notificó a la AEPD y a la Policía Nacional. No afectó a la operativa de los aeropuertos. Alcance definitivo aún bajo investigación.",
+      "enlace": "https://www.libertaddigital.com/ciencia-tecnologia/internet/2026-12-16/sigue-la-oleada-de-ciberataques-en-espana-aena-la-ultima-en-caer-7506649/",
+      "medio": "Libertad Digital"
+    },
+    {
+      "clase": "confirmado",
+      "entidad": "SEUR",
+      "fechas": "Confirmado 11/12/2026",
+      "texto": "Acceso no autorizado con filtración de datos personales y de envíos en la plataforma SEUR Pro, en plena campaña navideña. La compañía da el incidente por resuelto y mantiene abierta la evaluación del alcance.",
+      "enlace": "https://www.moncloa.com/2026/12/17/ciberataque-aena-seur-filtraciones-espana-3488456/",
+      "medio": "Moncloa.com"
+    },
+    {
+      "clase": "alegado",
+      "entidad": "Redsys",
+      "fechas": "Detectado 30/11/2026 · comunicado 14/12/2026",
+      "texto": "Ciberataque con posible exposición de datos de tarjetas. La cifra que circula, unas 500.000 tarjetas, no está confirmada de forma independiente. Afecta a la infraestructura de pagos, no a una entidad concreta.",
+      "enlace": "https://www.muycomputerpro.com/2026/12/14/un-ciberataque-a-redsys-pone-en-riesgo-los-datos-de-medio-millon-de-tarjetas-espanolas",
+      "medio": "MuyComputerPRO"
+    },
+    {
+      "clase": "confirmado",
+      "entidad": "Nuek (grupo Indra)",
+      "fechas": "Comunicado 15/12/2026",
+      "texto": "Incidente de disponibilidad en la plataforma de pagos de la filial de Indra, con interrupción del servicio. Restablecido. No consta filtración de datos.",
+      "enlace": "https://www.elboletin.com/la-semana-negra-de-la-tecnologia-de-los-ciberataques-a-redsys-aena-y-seur-a-las-caidas-de-microsoft-y-whatsapp/",
+      "medio": "El Boletín"
+    },
+    {
+      "clase": "confirmado",
+      "entidad": "HM Hospitales",
+      "fechas": "Diciembre 2026",
+      "texto": "Filtración de datos sanitarios. Es el incidente de la oleada con la categoría de dato más sensible: la información de salud tiene protección reforzada en el RGPD y no se puede cambiar como una contraseña.",
+      "enlace": "https://www.redseguridad.com/actualidad/malos-tiempos-ciberseguridad-seur-redsys-aena_20261217.html",
+      "medio": "Red Seguridad"
+    },
+    {
+      "clase": "campana",
+      "entidad": "Oleada de diciembre en España",
+      "fechas": "11–17/12/2026",
+      "texto": "Cinco incidentes relevantes en menos de una semana, tres de ellos sobre infraestructura de pagos y logística en plena campaña navideña. Coincide con una oleada de intrusiones en entidades públicas de Estados Unidos aprovechando una vulnerabilidad de Microsoft.",
+      "enlace": "https://www.redseguridad.com/actualidad/malos-tiempos-ciberseguridad-seur-redsys-aena_20261217.html",
+      "medio": "Red Seguridad"
+    }
+  ]
+}

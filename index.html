@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CYBERMAP España · Observatorio de cibercriminalidad</title>
+<meta name="claude:search" content="Observatorio visual de la cibercriminalidad registrada en España, con estética de centro de operaciones sobre fondo oscuro. Un mapa a pantalla completa permite elegir año entre 2022 y 2026, cambiar entre tasa por 100.000 habitantes, casos y variación interanual, y ampliar una comunidad autónoma para ver sus provincias. Debajo hay cifras nacionales, gráficos de evolución y estacionalidad, un comparador de territorios, perfil de las víctimas e incidentes recientes. También llamado CYBERMAP o mapa del ciberdelito en España.">
+<meta name="description" content="Mapa interactivo de la cibercriminalidad registrada en España por comunidades y las 52 provincias, de 2022 a 2026, con fuente y periodo en cada cifra. Foco en Aragón y Zaragoza.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+
+<!-- ─────────── consola: el mapa manda ─────────── -->
+<section class="consola" aria-label="Mapa de la cibercriminalidad">
+  <header class="barra mono">
+    <b>⌁ CYBERMAP</b>
+    <div class="mandos">
+      <span class="grupo-etq">PERIODO</span>
+      <div class="grupo" id="selAno" role="group" aria-label="Año"></div>
+      <span class="grupo-etq">MÉTRICA</span>
+      <div class="grupo" id="selMetrica" role="group" aria-label="Métrica"></div>
+      <div class="grupo">
+        <button type="button" id="btnProvincias" aria-pressed="false">Todas las provincias</button>
+        <button type="button" id="btnAragon" class="fantasma">◎ Aragón</button>
+        <button type="button" id="btnVolver" class="volver" hidden>← Volver</button>
+      </div>
+    </div>
+    <span class="sep"></span>
+    <span id="badgeSerie" class="serie anual">SERIE ANUAL</span>
+    <span class="aviso"><span class="solo-ancho">hechos conocidos registrados por la policía, no ataques detectados</span><span class="solo-estrecho">hechos conocidos, no ataques detectados</span></span>
+  </header>
+
+  <div class="escena" id="escena">
+    <svg id="mapa" role="application" aria-label="Mapa de España. Usa el tabulador para recorrer los territorios y Entrar para seleccionarlos. El ranking de la derecha ofrece los mismos datos en forma de lista."></svg>
+
+    <div class="columna-izq">
+      <div class="hud hud-leyenda">
+        <div class="leyenda-tit mono" id="leyTitulo">HECHOS POR 100.000 HAB.</div>
+        <div class="leyenda-tiras" id="leyTiras"></div>
+        <div class="leyenda-pies mono"><span id="leyPies"></span></div>
+        <div class="leyenda-pies mono" style="justify-content:center"><span id="leyNota"></span></div>
+      </div>
+      <div class="hud hud-info" aria-live="polite">
+        <span class="grupo-etq mono" id="periodoMapa">año 2025</span>
+        <h3 id="fichaNombre">—</h3>
+        <span class="cifra" id="fichaCifra">—</span>
+        <span class="sub">hechos conocidos</span>
+        <dl id="fichaDatos"></dl>
+        <p class="pista" id="fichaPista"></p>
+      </div>
+    </div>
+
+    <div class="hud hud-rank" id="panelRank" data-plegado="no">
+      <h2 class="mono" id="rankTitulo">RANKING</h2>
+      <button type="button" id="plegar" class="fantasma" style="position:absolute;top:8px;right:8px;display:none">▼ Ranking</button>
+      <div id="rank" role="list" aria-label="Ranking de territorios"></div>
+    </div>
+  </div>
+</section>
+
+<main id="contenido">
+<div class="envoltorio">
+
+  <!-- ─────────── 2025 ─────────── -->
+  <h2 class="tit">AÑO 2025 <em>· serie anual consolidada</em></h2>
+  <section class="rejilla c4">
+    <div class="caja"><span class="sub">HECHOS CONOCIDOS</span><b class="dato" id="kHechos">—</b><span class="delta sube" id="kHechosVar"></span></div>
+    <div class="caja"><span class="sub">VICTIMIZACIONES</span><b class="dato" id="kVictimas">—</b><span class="delta sube" id="kVictimasVar"></span></div>
+    <div class="caja"><span class="sub">DE TODA LA CRIMINALIDAD</span><b class="dato" id="kPeso">—</b><span class="delta">casi 1 de cada 5 infracciones penales</span></div>
+    <div class="caja"><span class="sub">HECHOS ESCLARECIDOS</span><b class="dato" id="kEsclarecido">—</b><span class="delta" id="kEsclarecidoSub"></span></div>
+  </section>
+
+  <!-- ─────────── 2026 ─────────── -->
+  <h2 class="tit">2026 EN CURSO <em>· enero a septiembre, balance provisional</em></h2>
+  <section class="rejilla c4">
+    <div class="caja prov26"><span class="sub">ESPAÑA</span><b class="dato" id="k26Nacional">—</b><span class="delta" id="k26NacionalSub"></span></div>
+    <div class="caja prov26"><span class="sub">ARAGÓN</span><b class="dato" id="k26Aragon">—</b><span class="delta" id="k26AragonSub"></span></div>
+    <div class="caja prov26"><span class="sub">PROVINCIA DE ZARAGOZA</span><b class="dato" id="k26Zaragoza">—</b><span class="delta" id="k26ZaragozaSub"></span></div>
+    <div class="caja prov26"><span class="sub">OPERADORES CRÍTICOS 2025</span><b class="dato" id="kOperadores">—</b><span class="delta" id="kOperadoresSub"></span></div>
+  </section>
+
+  <!-- ─────────── territorio seleccionado ─────────── -->
+  <h2 class="tit">TERRITORIO SELECCIONADO <em>· <span id="tituloTerritorio">—</span></em></h2>
+  <section class="rejilla c3">
+    <div class="caja">
+      <h3>Evolución 2021–2025</h3>
+      <div id="g-territorio"></div>
+      <span class="fuente">Serie anual de cibercriminalidad · hechos conocidos · <a href="https://estadisticasdecriminalidad.ses.mir.es/publico/portalestadistico/" target="_blank" rel="noopener">Portal Estadístico de Criminalidad</a></span>
+    </div>
+    <div class="caja">
+      <h3>Anatomía del ciberdelito</h3>
+      <div id="g-fraude"></div>
+      <h3 style="margin-top:14px;font-size:12px;color:var(--ink-3)">El resto, desglosado · <span id="tipoNombre"></span></h3>
+      <div id="g-tipos"></div>
+      <span class="fuente">Hechos conocidos por grupo penal, 2025</span>
+    </div>
+    <div class="caja" id="bloqueEsclarecimiento">
+      <h3>Esclarecimiento 2025</h3>
+      <b class="dato" id="escCifra">—</b>
+      <span class="sub" id="escDetalle"></span>
+      <p style="font-size:11.5px;line-height:1.65;color:var(--ink-2);margin-top:12px">
+        Esta cifra <strong>no sirve para comparar territorios</strong>. Gipuzkoa declara 56 hechos esclarecidos sobre 8.211 y Álava 58 sobre 4.589, frente a los 10.050 de Madrid: la diferencia está en cómo vuelcan el dato los distintos cuerpos policiales, no en su eficacia.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────── series ─────────── -->
+  <h2 class="tit">SERIES NACIONALES</h2>
+  <section class="rejilla c3">
+    <div class="caja"><h3>Hechos conocidos 2019–2025</h3><div id="g-nacional"></div>
+      <span class="fuente">Serie anual de cibercriminalidad. 2024 fue el primer descenso de la serie histórica.</span></div>
+    <div class="caja"><h3>Victimizaciones</h3><div id="g-victimas"></div>
+      <span class="fuente">Una victimización es una persona afectada por un hecho; no equivale a un hecho conocido.</span></div>
+    <div class="caja"><h3>Peso en la criminalidad total</h3><div id="g-peso"></div>
+      <span class="fuente">Porcentaje sobre el total de infracciones penales registradas.</span></div>
+  </section>
+
+  <h2 class="tit">ESTACIONALIDAD</h2>
+  <section class="rejilla c2">
+    <div class="caja">
+      <h3>Por trimestres, 2023 a 2026 <span class="serie balance">BALANCE</span></h3>
+      <div id="g-trimestral"></div>
+      <span class="fuente">Calculado como diferencia entre acumulados del balance trimestral. 2026 llega sólo al tercer trimestre. Las cifras del balance son provisionales y se revisan: enero–diciembre de 2023 se publicó como 470.388 y se revisó a 472.260.</span>
+    </div>
+    <div class="caja">
+      <h3>Mes a mes en 2023 <span class="serie anual">SERIE ANUAL</span></h3>
+      <div id="g-mensual"></div>
+      <span class="fuente">Es el último desglose mensual publicado en forma de dato. Para 2024 y 2025 Interior sólo lo publica como gráfico dentro del informe anual, no en datos abiertos. Comprobación: el acumulado a marzo (107.826) y a junio (217.711) coincide exactamente con el balance trimestral.</span>
+    </div>
+  </section>
+
+  <!-- ─────────── comparador ─────────── -->
+  <h2 class="tit">COMPARADOR</h2>
+  <section class="caja">
+    <div class="selectores">
+      <select id="cmpNivel" aria-label="Nivel territorial">
+        <option value="ccaa">Comunidades</option>
+        <option value="prov">Provincias</option>
+      </select>
+      <select id="cmpA" aria-label="Primer territorio"></select>
+      <select id="cmpB" aria-label="Segundo territorio"></select>
+      <select id="cmpModo" aria-label="Unidad">
+        <option value="tasa">Tasa por 100.000 hab.</option>
+        <option value="casos">Hechos conocidos</option>
+      </select>
+    </div>
+    <div id="g-comparador"></div>
+    <span class="fuente">Serie anual de cibercriminalidad, 2021–2025. Población a 1 de enero de cada año (INE).</span>
+  </section>
+
+  <!-- ─────────── perfil ─────────── -->
+  <h2 class="tit">PERFIL DE LA VÍCTIMA <em>· 2025</em></h2>
+  <section class="rejilla c2">
+    <div class="caja"><h3>Victimizaciones por edad y sexo</h3><div id="g-perfil"></div>
+      <span class="fuente">383.285 victimizaciones en 2025: 199.666 hombres y 183.511 mujeres. La franja de 51 a 65 años es la más afectada en ambos sexos.</span></div>
+    <div class="caja">
+      <h3>Quién delinque</h3>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--ink-2)">
+        19.876 personas detenidas o investigadas en 2025: <strong>13.937 hombres y 5.939 mujeres</strong>, el 70 % hombres. El tramo más numeroso es el de 26 a 40 años.
+      </p>
+      <h3 style="margin-top:16px">Los 2.657 que no están en el mapa</h3>
+      <p style="font-size:12.5px;line-height:1.7;color:var(--ink-2)">
+        El total nacional de 2025 es 488.426 y la suma de las comunidades, <b id="kSumaCcaa">485.769</b>. La diferencia, <b id="kExtranjero">2.657</b>, es la categoría <strong>«en el extranjero»</strong>: hechos registrados en España pero cometidos fuera, que no se asignan a ninguna provincia. No es un error ni un redondeo, y no es exclusivo de 2025: fueron 4.704 en 2023 y 3.495 en 2024. La serie incluye además una categoría «desconocida», que en 2025 vale cero.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────── incidentes ─────────── -->
+  <h2 class="tit" style="color:var(--div-up-1)">⚠ INCIDENTES DIVULGADOS <em>· actualizado el <span id="incFecha"></span></em></h2>
+  <p class="fuente" id="incNota" style="margin:-6px 0 12px"></p>
+  <section class="rejilla c3 inc" id="inc"></section>
+
+  <!-- ─────────── metodología ─────────── -->
+  <h2 class="tit">MÉTODO Y LÍMITES</h2>
+  <section class="caja metodo">
+    <h3>Qué cuenta esta página</h3>
+    <p><strong>Hechos conocidos</strong> son infracciones penales registradas por las fuerzas y cuerpos de seguridad. No son ataques detectados, ni intentos, ni incidentes técnicos, ni la cifra real de víctimas: lo que no se denuncia no aparece. Un pico en el mapa puede indicar más delito, más denuncia o mejor registro, y la estadística por sí sola no distingue entre las tres cosas.</p>
+
+    <h3>Dos series, nunca mezcladas</h3>
+    <ul>
+      <li><strong>Serie anual de cibercriminalidad</strong> (Informe anual, Oficina de Coordinación de Ciberseguridad). Consolidada, con desglose por grupo penal, esclarecidos, víctimas y detenidos. Es la que usa el mapa para 2022–2025.</li>
+      <li><strong>Balance trimestral de criminalidad</strong>. Provisional, publicado cada trimestre. Es la única que llega a 2026, y en el mapa se usa <em>sólo</em> para ese año, comparada contra enero–septiembre de 2025 del mismo balance.</li>
+    </ul>
+    <p>No son intercambiables: el balance cerró 2025 en 489.248 ciberdelitos y el informe anual, en 488.426. Para 2023 y 2024, una vez consolidadas, ambas coinciden. Cada bloque de esta página lleva la etiqueta de la serie de la que sale.</p>
+
+    <h3>Cómo se calcula</h3>
+    <ul>
+      <li>Tasa = hechos conocidos ÷ población × 100.000, con la población a 1 de enero <em>de cada año</em> (INE, Censo anual de población), no con una población fija.</li>
+      <li>Variación interanual, siempre dentro de la misma serie y contra el mismo periodo del año anterior.</li>
+      <li>El color del mapa usa <strong>cortes por cuantiles</strong>, no una escala lineal: con Madrid y Barcelona en la cabeza, una escala lineal dejaría a casi toda España en el primer tramo.</li>
+      <li>En provincias de menos de 200.000 habitantes la tasa por 100.000 se mueve mucho con pocos casos; la ficha lo advierte.</li>
+      <li>Todas las sumas se comprueban al generar los datos: provincias + extranjero = nacional, comunidades + extranjero = nacional, y la suma de las provincias de cada comunidad = esa comunidad. Si algún día un dato no cuadra, la compilación falla.</li>
+    </ul>
+
+    <h3>Lo que no está</h3>
+    <ul>
+      <li>El desglose <strong>mensual de 2024 y 2025</strong>: Interior no lo publica en datos abiertos y en el PDF del informe es una imagen. Se ofrece en su lugar el reparto por trimestres.</li>
+      <li>El <strong>esclarecimiento comparado entre territorios</strong>: los cuerpos autonómicos no vuelcan el dato igual, así que figura como cifra del territorio pero nunca en un ranking.</li>
+      <li>Datos municipales o por barrios, y los hechos no denunciados.</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <b>Fuentes.</b> Ministerio del Interior ·
+  <a href="https://estadisticasdecriminalidad.ses.mir.es/publico/portalestadistico/" target="_blank" rel="noopener">Portal Estadístico de Criminalidad</a>
+  (serie anual de cibercriminalidad y balances trimestrales, datos abiertos) ·
+  <a href="https://www.interior.gob.es/opencms/es/detalle/articulo/Los-ciberdelitos-representaron-en-2025-casi-el-20-por-ciento-de-la-criminalidad-total-en-Espana/" target="_blank" rel="noopener">Informe sobre la Cibercriminalidad en España 2025</a> ·
+  <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=73024" target="_blank" rel="noopener">INE, población por provincias a 1 de enero</a> ·
+  geometría: es-atlas (incluida en el repositorio).<br>
+  Estadística oficial disponible hasta el 30/09/2026 en el balance trimestral y hasta el 31/12/2025 en la serie anual. Los incidentes llegan al 17/12/2026.<br>
+  <span id="pieFecha"></span>
+</footer>
+</main>
+
+<script src="vendor/topojson-client.min.js"></script>
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-geo.min.js"></script>
+<script type="module" src="js/app.js"></script>
+<script>
+  document.getElementById('pieFecha').textContent =
+    'Página generada el ' + new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }) + '.';
+  // el plegado del ranking sólo existe en pantallas estrechas
+  const mq = matchMedia('(max-width: 860px)');
+  const ajusta = () => {
+    const b = document.getElementById('plegar');
+    if (b) b.style.display = mq.matches ? '' : 'none';
+    const p = document.getElementById('panelRank');
+    if (p && mq.matches && !p.dataset.tocado) { p.dataset.plegado = 'si'; b.textContent = '▲ Ranking'; }
+  };
+  mq.addEventListener('change', ajusta); ajusta();
+  document.getElementById('plegar').addEventListener('click', () => {
+    document.getElementById('panelRank').dataset.tocado = '1';
+  });
+</script>
+</body>
+</html>

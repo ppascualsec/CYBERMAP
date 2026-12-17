@@ -1,0 +1,22 @@
+{
+  "esclarecidos2025_prov": "Total Nacional=71340;Araba/Álava=58;Albacete=734;Alicante/Alacant=4383;Almería=1173;Ávila=386;Badajoz=798;Balears (Illes)=1616;Barcelona=4188;Burgos=564;Cáceres=1075;Cádiz=2201;Castellón/Castelló=1020;Ciudad Real=758;Córdoba=1760;Coruña (A)=1579;Cuenca=449;Girona=597;Granada=1903;Guadalajara=430;Gipuzkoa=56;Huelva=596;Huesca=447;Jaén=659;León=734;Lleida=679;Rioja (La)=496;Lugo=631;Madrid=10050;Málaga=3521;Murcia=3201;Navarra=670;Ourense=302;Asturias=1743;Palencia=322;Palmas (Las)=1777;Pontevedra=1893;Salamanca=660;Santa Cruz de Tenerife=1529;Cantabria=962;Segovia=503;Sevilla=2983;Soria=334;Tarragona=617;Teruel=164;Toledo=1465;Valencia/València=4826;Valladolid=1192;Bizkaia=363;Zamora=276;Zaragoza=1409;Ceuta=90;Melilla=212;En el extranjero=306",
+  "edades": ["Menores de edad","De 18 a 25 años","De 26 a 40 años","De 41 a 50 años","De 51 a 65 años","Mayores de 65 años","Edad desconocida"],
+  "victimas2025": {"total":383285,"H":[2700,24382,46611,41770,53908,30137,158],"M":[2811,21643,47181,43120,47927,20657,172],"totH":199666,"totM":183511,"totDesc":108},
+  "detenidos2025": {"total":19876,"H":[null,4295,4717,2408,1660,310,103],"M":[null,1621,2085,1134,761,174,53],"totH":13937,"totM":5939},
+  "victimas_serie": {"2019":166152,"2020":215507,"2021":240100,"2022":298319,"2023":354627,"2024":350758,"2025":383285},
+  "trimestral_acumulado": {
+    "2023":{"T1":107826,"T2":217711,"T3":339038,"T4":472260},
+    "2024":{"T1":123037,"T2":237230,"T3":346631,"T4":464801},
+    "2025":{"T1":121225,"T2":244530,"T3":373492,"T4":489248},
+    "2026":{"T1":122728,"T2":245936,"T3":379929}
+  },
+  "mensual2023": [35695,32335,39796,33503,39263,37119,38153,39923,43149,44867,45937,42385],
+  "revisiones_ejemplo": {
+    "ene-dic 2023":{"publicado_2023T4":470388,"revisado_2024T4":472260},
+    "ene-dic 2024":{"publicado_2024T4":465838,"revisado_2025T4":464801},
+    "ene-dic 2025":{"balance_2025T4":489248,"informe_anual":488426}
+  },
+  "nacional_serie_informe": {"2019":218302,"2020":287963,"2021":305477,"2022":374737,"2023":472260,"2024":464801,"2025":488426},
+  "peso_criminalidad": {"2019":9.9,"2020":16.3,"2021":15.6,"2022":16.1,"2023":19.2,"2024":18.9,"2025":19.8},
+  "operadores_criticos_2025": {"ataques":90,"var_pct":-43.8,"sector_top":"Transportes","sector_top_pct":42.2,"sector_2":"TIC","sector_2_pct":15.5}
+}
